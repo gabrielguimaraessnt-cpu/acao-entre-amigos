@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Painel da rifa · comprovantes</title>
+<title>Painel · ação entre amigos</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f2f4;--ink:#2a0f1c;--soft:#7a5b68;--line:#e8d6dd;--red:#e5364d;--blue:#2c7be5;--green:#1f9d55;--gold:#c98a12}
@@ -86,7 +86,7 @@ async function api(body) {
 }
 
 function login(msg) {
-  $("app").innerHTML = `<form class="login" id="fl"><h2 style="margin:0 0 4px">Painel da rifa</h2><p style="color:var(--soft);margin:0">Comprovantes e números</p>
+  $("app").innerHTML = `<form class="login" id="fl"><h2 style="margin:0 0 4px">Painel · ação entre amigos</h2><p style="color:var(--soft);margin:0">Comprovantes e números</p>
     <input id="pw" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
     <div class="err">${esc(msg || "")}</div><button class="btn d">Entrar</button></form>`;
   $("fl").onsubmit = async e => { e.preventDefault(); senha = $("pw").value; try { sessionStorage.setItem("rifa_admin", senha); } catch (x) {} carregar(true); };
@@ -108,7 +108,7 @@ function render() {
   const lista = pedidos.filter(p => (aba === "todos" || p.status === aba) &&
     (!q || p.nome.toLowerCase().includes(q) || p.telefone.includes(q) || p.numeros.some(n => String(n) === q.replace(/^0+/, ""))));
   const tabs = ["comprovante_enviado", "conflito", "aguardando_pagamento", "confirmado", "cancelado", "expirado", "todos"];
-  $("app").innerHTML = `<header><div class="wrap"><div><h1>Painel da rifa</h1><small>Gabriel &amp; Beatriz · atualiza a cada 30 s</small></div>
+  $("app").innerHTML = `<header><div class="wrap"><div><h1>Painel · ação entre amigos</h1><small>Gabriel &amp; Beatriz · atualiza a cada 30 s</small></div>
       <div style="display:flex;gap:8px"><button class="btn" id="att">Atualizar</button><button class="btn" id="sair">Sair</button></div></div></header>
     <div class="wrap">
       <div class="kpis">
