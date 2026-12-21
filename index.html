@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifa do Fliper · Gabriel & Beatriz</title>
+<meta name="description" content="Ajude Gabriel e Beatriz a casar! Escolha seus números de 1 a 500 por R$ 25 cada e concorra a um fliperama completo.">
+<meta property="og:title" content="Rifa do Fliper · Gabriel & Beatriz">
+<meta property="og:description" content="Vamos nos casar em 17/10/2027 e precisamos da sua ajuda! Números de 1 a 500, R$ 25 cada.">
+<meta property="og:image" content="https://gabrielguimaraessnt-cpu.github.io/rifa/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a0f1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeef1;--ink:#2a0f1c;--soft:#7a4b5e;--wine:#2a0f1c;--red:#e5364d;--blue:#2c7be5;--card:#fff;--line:#ecd3db;--gold:#f2c14e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--wine);color:#fff;padding:28px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:32px;align-items:center}
+.names{font-family:"Great Vibes",cursive;font-size:clamp(52px,9vw,84px);font-weight:400;line-height:1}
+.kicker{color:#ffc8d4;font-weight:500;margin:0 0 6px}
+.hero p.lead{font-size:18px;max-width:34em;color:#f6dfe6;margin:16px 0 22px}
+.pix8{font-family:"Press Start 2P",monospace;font-size:13px;line-height:1.8;letter-spacing:0}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.badges span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-size:14px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 6px 0 #9e1f31}
+.cta:active{transform:translateY(3px);box-shadow:0 3px 0 #9e1f31}
+.vid{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:9/16;box-shadow:0 20px 50px rgba(0,0,0,.45);border:4px solid #fff}
+.vid video{width:100%;height:100%;display:block;object-fit:cover}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(20,5,12,.35);border:0;color:#fff}
+.vid .play span{width:84px;height:84px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.vid .play span::before{content:"";border-left:26px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+.vid .play b{position:absolute;bottom:22px;font-weight:600;font-size:15px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .vid{max-width:340px;margin:0 auto;order:-1}.hero{padding-top:20px}.hero .txt{text-align:center}.badges{justify-content:center}.hero p.lead{margin-inline:auto}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="txt">
+      <p class="kicker">Vamos nos casar em 17 de outubro de 2027</p>
+      <h1 class="names">Gabriel &amp; Beatriz</h1>
+      <p class="lead">Estamos rifando o nosso fliperama, completo, com jogos e tudo mais, para nos ajudar com o casamento. Assista ao vídeo, escolha seus números e participe!</p>
+      <div class="badges"><span>Números de 1 a 500</span><span>R$ 25 cada</span><span>Pagamento por Pix</span></div>
+      <a class="cta" href="#numeros">Escolher meus números</a>
+    </div>
+    <div class="vid">
+      <video id="video" src="video.mp4" poster="poster.jpg" playsinline preload="metadata"></video>
+      <button class="play" id="play" aria-label="Assistir ao vídeo"><span></span><b>Assista ao nosso recado</b></button>
+    </div>
+  </div>
+</header>
+
+<style>
+.status{background:#fff;border-bottom:1px solid var(--line)}
+.status .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-block:18px;text-align:center}
+.status b{display:block;font-size:28px;line-height:1.1}
+.status small{color:var(--soft)}
+.bar{height:10px;border-radius:9px;background:#f3dbe2;overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#ff7a59);transition:width .6s}
+</style>
+<section class="status" aria-label="Andamento da rifa">
+  <div class="wrap">
+    <div><b id="stLivres">–</b><small>disponíveis</small></div>
+    <div><b id="stVendidos">–</b><small>já escolhidos</small></div>
+    <div><b>500</b><small>números</small></div>
+    <div class="bar"><i id="stBar"></i></div>
+  </div>
+</section>
+
+<style>
+#numeros{padding:36px 0 24px;scroll-margin-top:8px}
+#numeros h2{font-size:clamp(30px,5vw,42px)}
+.sub{color:var(--soft);margin:6px 0 18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools input{font-size:16px;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 14px;width:170px;background:#fff;color:var(--ink)}
+.chip{height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--soft);margin-bottom:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.n{height:46px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;padding:0}
+.n:hover{border-color:var(--red)}
+.n.sel{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.04)}
+.n.res{background:#f6e3c9;border-color:#f6e3c9;color:#a4723a;cursor:not-allowed;text-decoration:line-through}
+.n.pago{background:#e9d6dd;border-color:#e9d6dd;color:#a98393;cursor:not-allowed;text-decoration:line-through}
+.n[hidden]{display:none}
+.loading{padding:40px;text-align:center;color:var(--soft)}
+</style>
+<main id="numeros" class="wrap">
+  <h2>Escolha seus números</h2>
+  <p class="sub">Toque nos números que quiser. Você pode escolher quantos quiser, e cada um custa R$ 25.</p>
+  <div class="tools">
+    <input id="busca" type="search" inputmode="numeric" placeholder="Buscar número" aria-label="Buscar número">
+    <button class="chip on" data-f="todos">Todos</button>
+    <button class="chip" data-f="livres">Só disponíveis</button>
+    <button class="chip" id="surpresa">Escolher 1 aleatório</button>
+  </div>
+  <div class="legend"><span><i style="background:#fff"></i>Disponível</span><span><i style="background:var(--blue);border-color:var(--blue)"></i>Selecionado</span><span><i style="background:#f6e3c9"></i>Reservado</span><span><i style="background:#e9d6dd"></i>Pago</span></div>
+  <div class="grid" id="grid"><div class="loading">Carregando números…</div></div>
+</main>
+
+<style>
+.rules{padding:24px 0 40px}
+.rules .box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 8px}
+.rules h3{font-size:22px;margin-bottom:10px}
+.rules ol{padding-left:22px;margin:0 0 14px}
+.rules li{margin-bottom:8px}
+.verse{font-family:Georgia,serif;font-style:italic;font-size:20px;text-align:center;color:var(--soft);margin:28px auto 0;max-width:30em}
+.verse small{display:block;font-family:Poppins,sans-serif;font-style:normal;font-size:14px;margin-top:6px}
+</style>
+<section class="rules wrap" aria-labelledby="como">
+  <div class="box">
+    <h3 id="como">Como funciona</h3>
+    <ol>
+      <li>Escolha um ou mais números de 1 a 500 (R$ 25 cada).</li>
+      <li>Informe seu nome e WhatsApp e pague pelo QR Code Pix que vai aparecer.</li>
+      <li>Clique em <b>Já paguei</b> e envie a foto ou o PDF do comprovante.</li>
+      <li>Seus números ficam reservados por 60 minutos até o envio do comprovante. A participação está <b>sujeita à confirmação do pagamento</b>.</li>
+      <li>O sorteio será feito assim que todos os números forem vendidos, ou no dia do casamento (17/10/2027), caso seja atingido o mínimo de rifas vendidas.</li>
+    </ol>
+  </div>
+  <p class="verse">“O cordão de três dobras não se quebra tão depressa.”<small>Eclesiastes 4:12</small></p>
+</section>
+
+<style>
+.cart{position:fixed;left:0;right:0;bottom:0;background:var(--wine);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s;z-index:20;box-shadow:0 -8px 30px rgba(0,0,0,.25)}
+.cart.show{transform:none}
+.cart .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:0}
+.cart .info{font-size:14px;color:#f6dfe6;overflow:hidden}
+.cart .info b{display:block;font-size:20px;color:#fff}
+.cart .nums{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.cart .cta{box-shadow:none;flex:none}
+</style>
+<div class="cart" id="cart" role="region" aria-label="Números selecionados">
+  <div class="wrap">
+    <div class="info"><b id="cartTotal">R$ 0</b><span class="nums" id="cartNums"></span></div>
+    <button class="cta" id="continuar">Continuar</button>
+  </div>
+</div>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(20,5,12,.6);display:none;align-items:flex-end;justify-content:center;z-index:30;padding:0}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:520px;max-height:94vh;overflow:auto;border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+@media(min-width:600px){.modal{align-items:center;padding:20px}.sheet{border-radius:24px}}
+.sheet h3{font-size:24px;margin-bottom:6px}
+.sheet .x{float:right;border:0;background:#f3e6ea;width:40px;height:40px;border-radius:50%;font-size:20px;color:var(--ink)}
+.sheet label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.sheet input[type=text],.sheet input[type=tel]{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:16px;color:var(--ink);background:#fff}
+.sheet .cta{width:100%;margin-top:18px}
+.sheet .ghost{width:100%;min-height:48px;margin-top:10px;border:1px solid var(--line);background:#fff;border-radius:12px;font-weight:600;color:var(--ink)}
+.resumo{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:15px}
+.resumo b{font-size:20px}
+.qr{display:grid;place-items:center;margin:16px 0 8px}
+.qr img,.qr canvas{width:230px;height:230px;image-rendering:pixelated}
+.copy{display:flex;gap:8px}
+.copy input{flex:1;height:46px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font-size:13px;color:var(--soft);background:#faf5f7}
+.copy button{height:46px;padding:0 16px;border-radius:10px;border:0;background:var(--ink);color:#fff;font-weight:600}
+.warn{font-size:14px;color:var(--soft);margin-top:10px}
+.err{color:#b4182d;font-weight:600;font-size:14px;margin-top:10px;min-height:1em}
+.drop{display:block;border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--soft);margin-top:12px;cursor:pointer}
+.drop input{display:none}
+.drop.ok{border-color:var(--blue);color:var(--ink)}
+.done{text-align:center}
+.done .big{font-size:56px;line-height:1}
+.steps{display:flex;gap:6px;margin:4px 0 14px}
+.steps i{height:5px;flex:1;border-radius:4px;background:#f0dbe2}
+.steps i.on{background:var(--red)}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<footer style="text-align:center;color:var(--soft);font-size:14px;padding:10px 16px 30px">Gabriel &amp; Beatriz · 17.10.2027 · Obrigado pelo carinho!</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+const SB = "https://dpdvapldhfuioqduacor.supabase.co";
+const KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRwZHZhcGxkaGZ1aW9xZHVhY29yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MDQxNTUsImV4cCI6MjExMzM4MDE1NX0.V2D6rtNIjiSqhr5mDQUv_BpxvDa8s90D_2Ll6GBtaKk";
+const PIX = "00020101021126360014br.gov.bcb.pix0114+55619999822675204000053039865802BR5922Gabriel Guimaraes Lima6009SAO PAULO61080131010062070503***6304E1D1";
+const PRECO = 25, TOTAL = 500;
+const H = {apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": "application/json"};
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let ocupados = new Map(), sel = new Set(), filtro = "todos";
+let pedido = null;
+try { pedido = JSON.parse(localStorage.getItem("rifa_pedido") || "null"); } catch (e) {}
+
+// ---------- Pix com valor ----------
+function crc16(s) {
+  let c = 0xFFFF;
+  for (let i = 0; i < s.length; i++) {
+    c ^= s.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) : (c << 1), c &= 0xFFFF;
+  }
+  return c.toString(16).toUpperCase().padStart(4, "0");
+}
+function pixComValor(valor) {
+  const tl = []; let i = 0; const p = PIX;
+  while (i < p.length) { const id = p.substr(i, 2), n = +p.substr(i + 2, 2); tl.push([id, p.substr(i + 4, n)]); i += 4 + n; }
+  const out = tl.filter(([id]) => id !== "63" && id !== "54");
+  const v = valor.toFixed(2);
+  const k = out.findIndex(([id]) => id === "53");
+  out.splice(k + 1, 0, ["54", v]);
+  const s = out.map(([id, val]) => id + String(val.length).padStart(2, "0") + val).join("") + "6304";
+  return s + crc16(s);
+}
+
+// ---------- vídeo ----------
+const video = $("video"), play = $("play");
+play.onclick = () => { video.controls = true; play.remove(); video.play().catch(() => {}); };
+
+// ---------- números ----------
+async function carregar() {
+  try {
+    const r = await fetch(SB + "/rest/v1/rpc/rifa_status", {method: "POST", headers: H, body: "{}"});
+    if (!r.ok) throw new Error(await r.text());
+    const d = await r.json();
+    ocupados = new Map(d.map(x => [x.numero, x.situacao]));
+    for (const n of [...sel]) if (ocupados.has(n)) sel.delete(n);
+    desenhar(); resumo();
+  } catch (e) {
+    if (!$("grid").querySelector(".n")) $("grid").innerHTML = '<div class="loading">Não foi possível carregar os números. Atualize a página.</div>';
+  }
+}
+function desenhar() {
+  const g = $("grid");
+  if (!g.querySelector(".n")) {
+    g.innerHTML = Array.from({length: TOTAL}, (_, i) => `<button class="n" data-n="${i + 1}" aria-pressed="false">${String(i + 1).padStart(3, "0")}</button>`).join("");
+  }
+  const q = $("busca").value.replace(/\D/g, "");
+  for (const b of g.children) {
+    const n = +b.dataset.n, st = ocupados.get(n);
+    b.className = "n" + (st === "pago" ? " pago" : st ? " res" : sel.has(n) ? " sel" : "");
+    b.disabled = !!st;
+    b.setAttribute("aria-pressed", sel.has(n));
+    b.setAttribute("aria-label", `Número ${n}` + (st === "pago" ? ", pago" : st ? ", reservado" : ""));
+    b.hidden = (filtro === "livres" && st) || (q && !String(n).includes(q) && !String(n).padStart(3, "0").includes(q));
+  }
+  const usados = ocupados.size;
+  $("stLivres").textContent = TOTAL - usados;
+  $("stVendidos").textContent = usados;
+  $("stBar").style.width = (usados / TOTAL * 100) + "%";
+}
+function resumo() {
+  const ns = [...sel].sort((a, b) => a - b);
+  $("cart").classList.toggle("show", ns.length > 0);
+  $("cartTotal").textContent = `${ns.length} número${ns.length > 1 ? "s" : ""} · ${brl(ns.length * PRECO)}`;
+  $("cartNums").textContent = ns.map(n => String(n).padStart(3, "0")).join(", ");
+}
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".n"); if (!b || b.disabled) return;
+  const n = +b.dataset.n; sel.has(n) ? sel.delete(n) : sel.add(n);
+  desenhar(); resumo();
+});
+$("busca").addEventListener("input", desenhar);
+document.querySelectorAll(".chip[data-f]").forEach(c => c.onclick = () => {
+  filtro = c.dataset.f; document.querySelectorAll(".chip[data-f]").forEach(x => x.classList.toggle("on", x === c)); desenhar();
+});
+$("surpresa").onclick = () => {
+  const livres = []; for (let i = 1; i <= TOTAL; i++) if (!ocupados.has(i) && !sel.has(i)) livres.push(i);
+  if (!livres.length) return;
+  const n = livres[Math.floor(Math.random() * livres.length)];
+  sel.add(n); desenhar(); resumo();
+  document.querySelector(`.n[data-n="${n}"]`)?.scrollIntoView({block: "center", behavior: "smooth"});
+};
+
+// ---------- passos ----------
+const modal = $("modal"), sheet = $("sheet");
+function abrir(html) { sheet.innerHTML = html; modal.classList.add("show"); document.body.style.overflow = "hidden"; sheet.scrollTop = 0; }
+function fechar() { modal.classList.remove("show"); document.body.style.overflow = ""; }
+modal.addEventListener("click", e => { if (e.target === modal || e.target.closest(".x")) fechar(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+const steps = k => `<div class="steps">${[1,2,3].map(i => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div>`;
+
+$("continuar").onclick = () => {
+  const ns = [...sel].sort((a, b) => a - b); if (!ns.length) return;
+  let nome = "", tel = "";
+  try { nome = localStorage.getItem("rifa_nome") || ""; tel = localStorage.getItem("rifa_tel") || ""; } catch (e) {}
+  abrir(`<button class="x" aria-label="Fechar">×</button>${steps(1)}<h3 id="mTitle">Seus dados</h3>
+    <div class="resumo">${ns.length} número${ns.length > 1 ? "s" : ""}: ${ns.map(n => String(n).padStart(3, "0")).join(", ")}<br><b>${brl(ns.length * PRECO)}</b></div>
+    <form id="fDados">
+      <label for="fNome">Nome completo</label><input id="fNome" type="text" autocomplete="name" required minlength="2" maxlength="120" value="${esc(nome)}">
+      <label for="fTel">WhatsApp (com DDD)</label><input id="fTel" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(61) 90000-0000" value="${esc(tel)}">
+      <div class="err" id="fErr"></div>
+      <button class="cta" id="fBtn" type="submit">Reservar e pagar</button>
+    </form>`);
+  $("fDados").onsubmit = async e => {
+    e.preventDefault();
+    const n = $("fNome").value.trim(), t = $("fTel").value.trim();
+    if (t.replace(/\D/g, "").length < 10) { $("fErr").textContent = "Informe o WhatsApp com DDD."; return; }
+    $("fBtn").disabled = true; $("fBtn").textContent = "Reservando…"; $("fErr").textContent = "";
+    try {
+      const r = await fetch(SB + "/rest/v1/rpc/rifa_reservar", {method: "POST", headers: H, body: JSON.stringify({p_nome: n, p_telefone: t, p_numeros: ns})});
+      const d = await r.json();
+      if (!r.ok) {
+        const m = (d && d.message) || "";
+        if (m.startsWith("NUMERO_INDISPONIVEL")) {
+          const num = +m.split(":")[1];
+          await carregar();
+          throw new Error(num ? `O número ${String(num).padStart(3, "0")} acabou de ser escolhido por outra pessoa. Ele foi tirado da sua seleção.` : "Algum número acabou de ser escolhido por outra pessoa. Confira sua seleção.");
+        }
+        throw new Error("Não foi possível reservar agora. Tente de novo.");
+      }
+      try { localStorage.setItem("rifa_nome", n); localStorage.setItem("rifa_tel", t); } catch (x) {}
+      pedido = {id: d, numeros: ns, valor: ns.length * PRECO, criado: Date.now()};
+      try { localStorage.setItem("rifa_pedido", JSON.stringify(pedido)); } catch (x) {}
+      sel.clear(); carregar(); resumo();
+      pagar();
+    } catch (err) {
+      $("fErr").textContent = err.message; $("fBtn").disabled = false; $("fBtn").textContent = "Reservar e pagar";
+      if (!sel.size) setTimeout(fechar, 2500);
+    }
+  };
+};
+
+function pagar() {
+  const code = pixComValor(pedido.valor);
+  abrir(`<button class="x" aria-label="Fechar">×</button>${steps(2)}<h3 id="mTitle">Pague com Pix</h3>
+    <div class="resumo">Números: ${pedido.numeros.map(n => String(n).padStart(3, "0")).join(", ")}<br>Valor: <b>${brl(pedido.valor)}</b></div>
+    <div class="qr" id="qr"></div>
+    <p class="warn" style="text-align:center;margin-top:0">Abra o app do seu banco e escaneie o QR Code, ou copie o código abaixo (Pix copia e cola). Favorecido: Gabriel Guimaraes Lima.</p>
+    <div class="copy"><input id="pixCode" readonly value="${esc(code)}" aria-label="Código Pix copia e cola"><button id="copiar">Copiar</button></div>
+    <button class="cta" id="jaPaguei">Já paguei</button>
+    <p class="warn">Seus números ficam reservados por 60 minutos até o envio do comprovante.</p>`);
+  const q = qrcode(0, "M"); q.addData(code); q.make();
+  $("qr").innerHTML = q.createImgTag(6, 8);
+  $("qr").querySelector("img").alt = "QR Code Pix";
+  $("copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(code); $("copiar").textContent = "Copiado!"; }
+    catch (e) { $("pixCode").select(); document.execCommand && document.execCommand("copy"); $("copiar").textContent = "Copiado!"; }
+    setTimeout(() => { const b = $("copiar"); if (b) b.textContent = "Copiar"; }, 2000);
+  };
+  $("jaPaguei").onclick = comprovante;
+}
+
+function comprovante() {
+  abrir(`<button class="x" aria-label="Fechar">×</button>${steps(3)}<h3 id="mTitle">Envie o comprovante</h3>
+    <p class="warn" style="margin-top:0">Mande o print ou o PDF do comprovante do Pix de <b>${brl(pedido.valor)}</b>.</p>
+    <label class="drop" id="drop"><input id="arq" type="file" accept="image/*,application/pdf"><span id="dropTxt">Toque aqui para escolher o arquivo</span></label>
+    <div class="err" id="cErr"></div>
+    <button class="cta" id="enviar" disabled>Enviar comprovante</button>
+    <button class="ghost" id="voltarPix">Ver o QR Code de novo</button>`);
+  $("voltarPix").onclick = pagar;
+  $("arq").onchange = () => {
+    const f = $("arq").files[0];
+    $("drop").classList.toggle("ok", !!f);
+    $("dropTxt").textContent = f ? f.name : "Toque aqui para escolher o arquivo";
+    $("enviar").disabled = !f;
+    $("cErr").textContent = f && f.size > 10 * 1024 * 1024 ? "Arquivo muito grande (máximo 10 MB)." : "";
+    if (f && f.size > 10 * 1024 * 1024) $("enviar").disabled = true;
+  };
+  $("enviar").onclick = async () => {
+    const f = $("arq").files[0]; if (!f) return;
+    $("enviar").disabled = true; $("enviar").textContent = "Enviando…"; $("cErr").textContent = "";
+    const ext = (f.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "jpg";
+    const tipos = {jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", heic: "image/heic", heif: "image/heif", pdf: "application/pdf"};
+    const tipo = f.type && f.type !== "application/octet-stream" ? f.type : (tipos[ext] || "image/jpeg");
+    const path = `${pedido.id}/${Date.now()}.${ext}`;
+    try {
+      const up = await fetch(`${SB}/storage/v1/object/comprovantes/${path}`, {method: "POST", headers: {apikey: KEY, Authorization: "Bearer " + KEY, "Content-Type": tipo, "x-upsert": "false"}, body: f});
+      if (!up.ok) { const t = await up.text(); throw new Error(/mime|type/i.test(t) ? "Formato não aceito. Envie uma imagem (JPG/PNG) ou PDF." : "Não foi possível enviar o arquivo. Tente de novo."); }
+      const r = await fetch(SB + "/rest/v1/rpc/rifa_anexar_comprovante", {method: "POST", headers: H, body: JSON.stringify({p_pedido: pedido.id, p_path: path})});
+      const st = await r.json();
+      if (!r.ok) throw new Error("Não foi possível registrar o comprovante. Tente de novo.");
+      try { localStorage.removeItem("rifa_pedido"); } catch (x) {}
+      const nums = pedido.numeros; pedido = null; carregar(); banner();
+      abrir(`<div class="done"><div class="big">💍</div><h3 id="mTitle" style="margin:10px 0">Recebemos seu comprovante!</h3>
+        <p>Números: <b>${nums.map(n => String(n).padStart(3, "0")).join(", ")}</b></p>
+        <p class="warn">${st === "conflito" ? "Sua reserva tinha expirado e algum número foi escolhido por outra pessoa. Vamos falar com você pelo WhatsApp para resolver." : "Sua participação está sujeita à confirmação do pagamento. Assim que conferirmos, seus números aparecem como pagos."}</p>
+        <p>Muito obrigado pela ajuda! — Gabriel &amp; Beatriz</p>
+        <button class="cta" id="okFim">Fechar</button></div>`);
+      $("okFim").onclick = fechar;
+    } catch (err) {
+      $("cErr").textContent = err.message; $("enviar").disabled = false; $("enviar").textContent = "Enviar comprovante";
+    }
+  };
+}
+
+// pedido pendente salvo neste aparelho
+function banner() {
+  document.getElementById("pend")?.remove();
+  if (!pedido) return;
+  const div = document.createElement("div");
+  div.id = "pend";
+  div.style.cssText = "background:var(--gold);color:#2a0f1c;padding:12px 16px;text-align:center;font-weight:600";
+  div.innerHTML = `Você reservou ${pedido.numeros.length} número(s) e ainda não enviou o comprovante. <button class="chip" style="height:38px;margin-left:8px" id="retomar">Continuar</button> <button class="chip" style="height:38px" id="descartar">Descartar</button>`;
+  document.body.prepend(div);
+  $("retomar").onclick = pagar;
+  $("descartar").onclick = () => { pedido = null; try { localStorage.removeItem("rifa_pedido"); } catch (e) {} banner(); };
+}
+if (pedido && Date.now() - pedido.criado > 24 * 3600e3) { pedido = null; try { localStorage.removeItem("rifa_pedido"); } catch (e) {} }
+banner();
+carregar();
+setInterval(carregar, 30000);
+}
+</script>
+</body>
+</html>

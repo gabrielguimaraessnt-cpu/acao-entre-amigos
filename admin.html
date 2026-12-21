@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel da rifa · comprovantes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2f4;--ink:#2a0f1c;--soft:#7a5b68;--line:#e8d6dd;--red:#e5364d;--blue:#2c7be5;--green:#1f9d55;--gold:#c98a12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{background:var(--ink);color:#fff}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;margin:0}
+header small{color:#f2c9d4}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.btn.p{background:var(--green);border-color:var(--green);color:#fff}
+.btn.r{background:#fff;border-color:#f0b8c2;color:#b4182d}
+.btn.d{background:var(--ink);color:#fff;border-color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.kpis div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpis b{display:block;font-size:26px;line-height:1.1}
+.kpis small{color:var(--soft)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;font-weight:600;color:var(--ink)}
+.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs i{font-style:normal;opacity:.7;margin-left:4px}
+.search{width:100%;height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;margin-bottom:12px}
+.list{display:grid;gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:14px}
+.card h3{margin:0;font-size:17px}
+.card .meta{color:var(--soft);font-size:14px}
+.card .nums{font-variant-numeric:tabular-nums;font-weight:600;margin:6px 0;word-break:break-word}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px;vertical-align:2px}
+.t-comprovante_enviado{background:#fff1cf;color:#8a5a00}
+.t-aguardando_pagamento{background:#e7effc;color:#1d5bb5}
+.t-confirmado{background:#dcf3e6;color:#13703c}
+.t-cancelado,.t-expirado{background:#eee;color:#666}
+.t-conflito{background:#fde0e4;color:#b4182d}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.thumb{display:block;width:140px;height:180px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#faf6f8;text-align:center;color:var(--soft);font-size:13px;text-decoration:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb span{display:grid;place-items:center;height:100%;padding:8px}
+@media(max-width:560px){.card{grid-template-columns:minmax(0,1fr)}.thumb{width:100%;height:220px}}
+.login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px}
+.login input{width:100%;height:48px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;margin:10px 0}
+.login .btn{width:100%}
+.err{color:#b4182d;font-weight:600;min-height:1.2em}
+.empty{text-align:center;color:var(--soft);padding:40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;display:none;z-index:9}
+dialog{border:0;border-radius:16px;padding:20px;max-width:360px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<dialog id="dlg"><p id="dlgTxt" style="margin-top:0"></p><div class="acts"><button class="btn" id="dlgNo">Voltar</button><button class="btn d" id="dlgYes">Confirmar</button></div></dialog>
+<script>
+{
+const FN = "https://dpdvapldhfuioqduacor.supabase.co/functions/v1/rifa-admin";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const brl = v => Number(v).toLocaleString("pt-BR", {style: "currency", currency: "BRL"});
+const dt = s => s ? new Date(s).toLocaleString("pt-BR", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"}) : "";
+const LBL = {comprovante_enviado: "Para conferir", aguardando_pagamento: "Aguardando comprovante", confirmado: "Confirmado", conflito: "Conflito", cancelado: "Cancelado", expirado: "Expirado"};
+let senha = "", pedidos = [], aba = "comprovante_enviado", busca = "";
+try { senha = sessionStorage.getItem("rifa_admin") || ""; } catch (e) {}
+
+function toast(t) { const el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = "none", 2500); }
+function pergunta(txt) {
+  return new Promise(res => { $("dlgTxt").textContent = txt; const d = $("dlg"); d.showModal();
+    $("dlgYes").onclick = () => { d.close(); res(true); }; $("dlgNo").onclick = () => { d.close(); res(false); }; });
+}
+async function api(body) {
+  const r = await fetch(FN, {method: "POST", headers: {"Content-Type": "application/json", "x-admin-senha": senha}, body: JSON.stringify(body || {})});
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401) { senha = ""; try { sessionStorage.removeItem("rifa_admin"); } catch (e) {} throw new Error("SENHA"); }
+  if (!r.ok) throw new Error(d.erro || "Erro");
+  return d;
+}
+
+function login(msg) {
+  $("app").innerHTML = `<form class="login" id="fl"><h2 style="margin:0 0 4px">Painel da rifa</h2><p style="color:var(--soft);margin:0">Comprovantes e números</p>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" required>
+    <div class="err">${esc(msg || "")}</div><button class="btn d">Entrar</button></form>`;
+  $("fl").onsubmit = async e => { e.preventDefault(); senha = $("pw").value; try { sessionStorage.setItem("rifa_admin", senha); } catch (x) {} carregar(true); };
+}
+
+async function carregar(primeira) {
+  try { const d = await api(); pedidos = d.pedidos; render(); }
+  catch (e) { if (e.message === "SENHA") login(primeira ? "Senha incorreta." : ""); else toast("Erro ao carregar: " + e.message); }
+}
+
+function render() {
+  const conf = pedidos.filter(p => p.status === "confirmado");
+  const pend = pedidos.filter(p => p.status === "comprovante_enviado" || p.status === "conflito");
+  const ativos = pedidos.filter(p => ["confirmado", "comprovante_enviado", "aguardando_pagamento"].includes(p.status));
+  const nConf = conf.reduce((s, p) => s + p.numeros.length, 0);
+  const nOcup = ativos.reduce((s, p) => s + p.numeros.length, 0);
+  const cont = k => pedidos.filter(p => p.status === k).length;
+  const q = busca.toLowerCase();
+  const lista = pedidos.filter(p => (aba === "todos" || p.status === aba) &&
+    (!q || p.nome.toLowerCase().includes(q) || p.telefone.includes(q) || p.numeros.some(n => String(n) === q.replace(/^0+/, ""))));
+  const tabs = ["comprovante_enviado", "conflito", "aguardando_pagamento", "confirmado", "cancelado", "expirado", "todos"];
+  $("app").innerHTML = `<header><div class="wrap"><div><h1>Painel da rifa</h1><small>Gabriel &amp; Beatriz · atualiza a cada 30 s</small></div>
+      <div style="display:flex;gap:8px"><button class="btn" id="att">Atualizar</button><button class="btn" id="sair">Sair</button></div></div></header>
+    <div class="wrap">
+      <div class="kpis">
+        <div><b>${pend.length}</b><small>comprovantes para conferir</small></div>
+        <div><b>${nConf}</b><small>números confirmados</small></div>
+        <div><b>${brl(conf.reduce((s, p) => s + Number(p.valor), 0))}</b><small>recebido (confirmado)</small></div>
+        <div><b>${500 - nOcup}</b><small>números livres de 500</small></div>
+      </div>
+      <div class="tabs">${tabs.map(t => `<button data-t="${t}" class="${t === aba ? "on" : ""}">${t === "todos" ? "Todos" : LBL[t]}<i>${t === "todos" ? pedidos.length : cont(t)}</i></button>`).join("")}</div>
+      <input class="search" id="busca" type="search" placeholder="Buscar por nome, telefone ou número" value="${esc(busca)}">
+      <div class="list">${lista.length ? lista.map(card).join("") : '<div class="empty">Nada por aqui.</div>'}</div>
+    </div>`;
+  $("att").onclick = () => carregar();
+  $("sair").onclick = () => { senha = ""; try { sessionStorage.removeItem("rifa_admin"); } catch (e) {} login(); };
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { aba = b.dataset.t; render(); });
+  $("busca").oninput = e => { busca = e.target.value; const pos = e.target.selectionStart; render(); const s = $("busca"); s.focus(); s.setSelectionRange(pos, pos); };
+  document.querySelectorAll("[data-acao]").forEach(b => b.onclick = () => acao(b.dataset.id, b.dataset.acao));
+}
+
+function card(p) {
+  const tel = p.telefone.replace(/\D/g, "");
+  const wa = "https://wa.me/" + (tel.length <= 11 ? "55" + tel : tel);
+  const isPdf = /\.pdf$/i.test(p.comprovante_path || "");
+  const thumb = p.comprovante_url
+    ? `<a class="thumb" href="${esc(p.comprovante_url)}" target="_blank" rel="noopener">${isPdf ? "<span>Abrir PDF do comprovante</span>" : `<img src="${esc(p.comprovante_url)}" alt="Comprovante de ${esc(p.nome)}" loading="lazy">`}</a>`
+    : `<div class="thumb"><span>Sem comprovante</span></div>`;
+  const b = (acao, txt, cls) => `<button class="btn ${cls}" data-id="${p.id}" data-acao="${acao}">${txt}</button>`;
+  let acts = "";
+  if (p.status === "comprovante_enviado" || p.status === "conflito") acts = b("confirmado", "Confirmar pagamento", "p") + b("cancelado", "Recusar / cancelar", "r");
+  else if (p.status === "aguardando_pagamento") acts = b("confirmado", "Confirmar mesmo sem comprovante", "p") + b("cancelado", "Cancelar e liberar números", "r");
+  else if (p.status === "confirmado") acts = b("comprovante_enviado", "Desfazer confirmação", "") + b("cancelado", "Cancelar", "r");
+  else acts = b("comprovante_enviado", "Reativar pedido", "");
+  return `<div class="card"><div>
+      <h3>${esc(p.nome)}<span class="tag t-${p.status}">${LBL[p.status]}</span></h3>
+      <div class="meta"><a href="${wa}" target="_blank" rel="noopener">${esc(p.telefone)}</a> · pedido ${dt(p.created_at)}${p.comprovante_at ? " · comprovante " + dt(p.comprovante_at) : ""}</div>
+      <div class="nums">${p.numeros.map(n => String(n).padStart(3, "0")).join(", ")}</div>
+      <div><b>${brl(p.valor)}</b> · ${p.numeros.length} número(s)</div>
+      ${p.status === "conflito" ? '<div class="err">Reserva expirou e algum número foi pego por outra pessoa. Combine com o comprador antes de confirmar.</div>' : ""}
+      <div class="acts">${acts}</div></div>${thumb}</div>`;
+}
+
+async function acao(id, status) {
+  const p = pedidos.find(x => x.id === id);
+  const txt = {confirmado: `Confirmar o pagamento de ${p.nome} (${brl(p.valor)})?`, cancelado: `Cancelar o pedido de ${p.nome}? Os números ${p.numeros.join(", ")} voltam a ficar livres.`, comprovante_enviado: `Voltar o pedido de ${p.nome} para "Para conferir"?`}[status];
+  if (!await pergunta(txt)) return;
+  try { await api({acao: "status", id, status}); toast("Feito!"); carregar(); }
+  catch (e) { toast(e.message.includes("OCUPADOS") ? "Algum número desse pedido já está com outra pessoa." : "Erro: " + e.message); }
+}
+
+if (senha) carregar(); else login();
+setInterval(() => { if (senha && !document.querySelector("dialog[open]")) carregar(); }, 30000);
+}
+</script>
+</body>
+</html>
