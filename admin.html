@@ -118,6 +118,7 @@ function render() {
         <div><b>${500 - nOcup}</b><small>números livres de 500</small></div>
       </div>
       <div class="tabs">${tabs.map(t => `<button data-t="${t}" class="${t === aba ? "on" : ""}">${t === "todos" ? "Todos" : LBL[t]}<i>${t === "todos" ? pedidos.length : cont(t)}</i></button>`).join("")}</div>
+      ${aba === "expirado" && cont("expirado") ? `<button class="btn r" id="exclTodos" style="margin-bottom:12px">Excluir todos os expirados (${cont("expirado")})</button>` : ""}
       <input class="search" id="busca" type="search" placeholder="Buscar por nome, telefone ou número" value="${esc(busca)}">
       <div class="list">${lista.length ? lista.map(card).join("") : '<div class="empty">Nada por aqui.</div>'}</div>
     </div>`;
@@ -125,6 +126,7 @@ function render() {
   $("sair").onclick = () => { senha = ""; try { sessionStorage.removeItem("rifa_admin"); } catch (e) {} login(); };
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { aba = b.dataset.t; render(); });
   $("busca").oninput = e => { busca = e.target.value; const pos = e.target.selectionStart; render(); const s = $("busca"); s.focus(); s.setSelectionRange(pos, pos); };
+  $("exclTodos") && ($("exclTodos").onclick = excluirTodos);
   document.querySelectorAll("[data-acao]").forEach(b => b.onclick = () => acao(b.dataset.id, b.dataset.acao));
 }
 
@@ -140,7 +142,7 @@ function card(p) {
   if (p.status === "comprovante_enviado" || p.status === "conflito") acts = b("confirmado", "Confirmar pagamento", "p") + b("cancelado", "Recusar / cancelar", "r");
   else if (p.status === "aguardando_pagamento") acts = b("confirmado", "Confirmar mesmo sem comprovante", "p") + b("cancelado", "Cancelar e liberar números", "r");
   else if (p.status === "confirmado") acts = b("comprovante_enviado", "Desfazer confirmação", "") + b("cancelado", "Cancelar", "r");
-  else acts = b("comprovante_enviado", "Reativar pedido", "");
+  else acts = b("comprovante_enviado", "Reativar pedido", "") + b("excluir", "Excluir", "r");
   return `<div class="card"><div>
       <h3>${esc(p.nome)}<span class="tag t-${p.status}">${LBL[p.status]}</span></h3>
       <div class="meta"><a href="${wa}" target="_blank" rel="noopener">${esc(p.telefone)}</a> · pedido ${dt(p.created_at)}${p.comprovante_at ? " · comprovante " + dt(p.comprovante_at) : ""}</div>
@@ -150,8 +152,18 @@ function card(p) {
       <div class="acts">${acts}</div></div>${thumb}</div>`;
 }
 
+async function excluir(ids, txt) {
+  if (!await pergunta(txt)) return;
+  try { const d = await api({acao: "excluir", ids}); toast(d.excluidos + " pedido(s) excluído(s)"); carregar(); }
+  catch (e) { toast("Erro: " + e.message); }
+}
+function excluirTodos() {
+  const ids = pedidos.filter(p => p.status === "expirado").map(p => p.id);
+  excluir(ids, `Excluir de vez os ${ids.length} pedidos expirados? Isso não pode ser desfeito.`);
+}
 async function acao(id, status) {
   const p = pedidos.find(x => x.id === id);
+  if (status === "excluir") return excluir([id], `Excluir de vez o pedido de ${p.nome}? Isso não pode ser desfeito.`);
   const txt = {confirmado: `Confirmar o pagamento de ${p.nome} (${brl(p.valor)})?`, cancelado: `Cancelar o pedido de ${p.nome}? Os números ${p.numeros.join(", ")} voltam a ficar livres.`, comprovante_enviado: `Voltar o pedido de ${p.nome} para "Para conferir"?`}[status];
   if (!await pergunta(txt)) return;
   try { await api({acao: "status", id, status}); toast("Feito!"); carregar(); }
